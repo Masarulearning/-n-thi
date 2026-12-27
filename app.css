@@ -204,6 +204,23 @@ h2.tb{font-size:1.05rem;margin:1.1rem 0 0}h2.tb+.de1{margin-top:0}
 /* iPhone chạy iOS dưới 17.5 chưa hiểu light-dark(): viết sẵn hai bộ màu */
 @supports not (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--ink:#0e2429;--mut:#465d63;--pet:#0a5461;--pet2:#0f7182;--pet3:#073d47;--line:#b9cacd;--soft:#eaf3f3;--go:#c93a15;--ongo:#ffffff;--mark:#ffe871;--good:#0a5461;--bad:#b32d0b}@media (prefers-color-scheme:dark){:root:not([data-nen=light]):not([data-theme=light]){--bg:#0a1b20;--ink:#e8f2f2;--mut:#a9bfc3;--pet:#0d4652;--pet2:#17697a;--pet3:#08303a;--line:#2b4b53;--soft:#10292f;--go:#ff8560;--ongo:#220b03;--mark:#655300;--good:#58c4d4;--bad:#ff9a7a}}:root[data-nen=dark],:root[data-theme=dark]:not([data-nen=light]){--bg:#0a1b20;--ink:#e8f2f2;--mut:#a9bfc3;--pet:#0d4652;--pet2:#17697a;--pet3:#08303a;--line:#2b4b53;--soft:#10292f;--go:#ff8560;--ongo:#220b03;--mark:#655300;--good:#58c4d4;--bad:#ff9a7a}}
 
+/* bản 9: nút Tạm dừng có chữ, và câu nguyên văn dưới đáp án tiếng Đức */
+.tdg{display:inline-flex;align-items:center;gap:.35rem;flex:none;min-height:44px;padding:.3rem .8rem .3rem .55rem;border:1.5px solid var(--line);border-radius:.7rem;background:none;color:var(--ink);font-weight:600;font-size:min(.95rem,5vw);white-space:nowrap}
+.tdg svg{width:20px;height:20px}
+.bar:has(.tdg){gap:.55rem}
+.bar .n{white-space:nowrap;font-size:min(1rem,4.6vw)}
+@media(max-width:480px){.bar:has(.tdg){padding-inline:12px;gap:.3rem}}
+/* câu nguyên văn chiếm cả hàng, nên phải chốt tối đa hai cột: để tự chia thì màn iPad ra bốn cột hẹp */
+.the{grid-template-columns:repeat(auto-fit,minmax(max(min(7.2rem,100%),calc(50% - .5rem)),1fr))}
+.the .tr{grid-column:1/-1;display:block;font-size:.82rem;line-height:1.45;color:var(--mut);margin-top:.1rem}
+.the .tr b{font-weight:600;color:var(--ink)}
+.the .tr i{font-style:normal;opacity:.85}
+.the .tr i::before{content:'· '}
+@media(max-width:480px){.bar.thn .t{font-size:0}}
+/* tên thuốc, tên bệnh rất dài ở cỡ chữ lớn thì xuống hàng, không đẩy trang tràn ngang */
+.wrap h1,.wrap h2,.wrap li,.wrap p{overflow-wrap:break-word}
+@media(max-width:360px){.tdg{padding-inline:.45rem .6rem;font-size:min(.9rem,5vw)}}
+
 /* ===== bản web riêng: màn khóa, hộp hỏi Claude, mục Giọng đọc ===== */
 .khoa{max-width:30rem;padding-top:14vh}.khoa form{display:grid;gap:1rem;margin-top:1.2rem}.khoa input[type=password],.khoa input[type=text]{width:100%;margin-top:.4rem;font:inherit;font-size:1.1rem;padding:.75rem .8rem;border:1.5px solid var(--line);border-radius:.7rem;background:var(--bg);color:var(--ink)}
 .nho{display:flex;gap:.6rem;align-items:center;font-size:.95rem}.nho input{width:1.35rem;height:1.35rem;accent-color:var(--pet);flex:none}#kl{color:var(--bad);margin:0;min-height:1.4em}
